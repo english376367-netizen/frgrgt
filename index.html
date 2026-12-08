@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Present Simple vs Present Continuous – Grade 4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#1c2940;background:linear-gradient(135deg,#edf4ff,#fff2f7)}
+header{text-align:center;padding:24px 12px;background:linear-gradient(110deg,#2454c6,#7651c9);color:white}h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}
+main{max-width:850px;margin:18px auto;padding:0 12px 32px}.tabs{display:flex;gap:9px;margin-bottom:13px}.tab{flex:1;padding:13px 5px;border:0;border-radius:12px;background:#dfe8ff;color:#21469d;font-weight:bold;cursor:pointer}.tab.active{background:#2454c6;color:white}
+.panel{background:white;border-radius:17px;padding:17px;box-shadow:0 8px 25px #233c6b12}.hidden{display:none!important}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{background:#eef3ff;color:#21469d;border-radius:30px;padding:8px 12px;font-size:14px;font-weight:bold}
+.progress{height:9px;background:#e8edf5;border-radius:20px;margin:14px 0 20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#20ae78,#3995ee);width:0}
+h2{color:#21469d;font-size:22px;margin:5px 0 8px}.hint{color:#68758d;margin:0 0 17px}.question{font-size:18px;font-weight:bold;line-height:1.5;margin:12px 0}
+.choices{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;border:2px solid #dce5f3;border-radius:12px;background:white;font-size:16px;cursor:pointer}.choice:disabled{cursor:default}.choice.correct{background:#eafff2;border-color:#159b5b}.choice.wrong{background:#fff0f1;border-color:#d84a58}.letter{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:#edf2ff;color:#21469d;font-weight:bold}
+.feedback{display:none;margin-top:13px;padding:12px;border-radius:11px;line-height:1.5;font-weight:bold}.feedback.show{display:block}.good{background:#e8fff1;color:#08713d}.bad{background:#fff0f1;color:#a92232}.feedback small{display:block;font-weight:normal;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button.primary,button.secondary{border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:bold;cursor:pointer}.primary{background:#2454c6;color:white}.secondary{background:#edf1f8;color:#2e426b}button:disabled{opacity:.45;cursor:not-allowed}
+input{width:100%;max-width:520px;padding:14px;border:2px solid #cbd7eb;border-radius:11px;font-size:18px}input:focus{outline:0;border-color:#5278dc}.result{text-align:center;padding:22px 8px}.score{font-size:38px;color:#2454c6;font-weight:900}
+@media(max-width:560px){.panel{padding:13px}.tab{font-size:13px}.choice{font-size:15px;padding:10px}.question{font-size:17px}}
+</style></head>
+<body>
+<header><h1>Present Simple vs Present Continuous</h1><div>Grade 4 · Choose the correct tense!</div></header>
+<main>
+<div class="tabs"><button class="tab active" id="tab1" onclick="switchPart(1)">Exercise 1 · Choose</button><button class="tab" id="tab2" onclick="switchPart(2)">Exercise 2 · Complete</button></div>
+<section class="panel" id="part1">
+<div class="stats"><span class="pill" id="p1count"></span><span class="pill" id="p1score">Score: 0 / 15</span></div><div class="progress"><div class="bar" id="p1bar"></div></div>
+<h2>Choose the correct answer.</h2><p class="hint">Read the sentence and choose A or B.</p><div class="question" id="p1q"></div><div class="choices" id="p1choices"></div><div class="feedback" id="p1fb"></div>
+<div class="actions"><button class="primary" id="p1next" disabled onclick="next1()">Next</button></div><div class="result hidden" id="p1result"></div>
+</section>
+<section class="panel hidden" id="part2">
+<div class="stats"><span class="pill" id="p2count"></span><span class="pill" id="p2score">Score: 0 / 15</span></div><div class="progress"><div class="bar" id="p2bar"></div></div>
+<h2>Complete the sentences.</h2><p class="hint">Write the correct form of the verb in brackets. You have one try. You can skip.</p>
+<div class="question" id="p2q"></div><form id="p2form"><input id="p2input" placeholder="Write your answer here" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="actions"><button class="primary" id="p2check">Check</button><button class="secondary" type="button" id="p2skip" onclick="skip2()">Skip</button></div></form>
+<div class="feedback" id="p2fb"></div><div class="actions"><button class="primary hidden" id="p2next" onclick="next2()">Next</button></div><div class="result hidden" id="p2result"></div>
+</section></main>
+<script>
+const A=[
+["My mother _____ dinner every day.",["cooks","is cooking"],0,"Every day diễn tả thói quen. My mother là ngôi thứ ba số ít nên động từ thêm -s."],
+["Look! The baby _____.",["sleeps","is sleeping"],1,"Look! báo hiệu hành động đang xảy ra: is + V-ing."],
+["Tom _____ to school every morning.",["walks","is walking"],0,"Every morning diễn tả thói quen. Tom là ngôi thứ ba số ít nên thêm -s."],
+["Listen! The birds _____.",["sing","are singing"],1,"Listen! báo hiệu hành động đang xảy ra. The birds là số nhiều nên dùng are + V-ing."],
+["I _____ milk every morning.",["drink","am drinking"],0,"Every morning diễn tả thói quen nên dùng hiện tại đơn."],
+["She _____ a book now.",["reads","is reading"],1,"Now diễn tả hành động đang xảy ra: is + V-ing."],
+["They _____ football on Sundays.",["play","are playing"],0,"On Sundays diễn tả thói quen lặp lại."],
+["Look! The dog _____ in the garden.",["runs","is running"],1,"Look! diễn tả hành động đang xảy ra: is + V-ing."],
+["My father _____ to work every day.",["drives","is driving"],0,"Every day diễn tả thói quen. My father là ngôi thứ ba số ít nên thêm -s."],
+["We _____ English at the moment.",["study","are studying"],1,"At the moment nghĩa là ngay lúc này: are + V-ing."],
+["He usually _____ up at six.",["gets","is getting"],0,"Usually diễn tả thói quen. He là ngôi thứ ba số ít nên thêm -s."],
+["Be quiet! The baby _____.",["cries","is crying"],1,"Be quiet! cho biết hành động đang diễn ra: is + V-ing."],
+["Lan _____ TV every evening.",["watches","is watching"],0,"Every evening diễn tả thói quen. Watch thêm -es với Lan."],
+["The children _____ in the park now.",["play","are playing"],1,"Now diễn tả hành động đang xảy ra. The children dùng are + V-ing."],
+["I _____ my homework every afternoon.",["do","am doing"],0,"Every afternoon diễn tả thói quen nên dùng hiện tại đơn."]
+];
+const B=[
+["She _____ (go) to school every day.","goes","Every day diễn tả thói quen. She + goes."],
+["Look! He _____ (run) in the park.","is running","Look! diễn tả hành động đang xảy ra: is + V-ing."],
+["I _____ (watch) TV every evening.","watch","Every evening diễn tả thói quen. Với I, dùng watch."],
+["They _____ (play) badminton now.","are playing","Now diễn tả hành động đang xảy ra: are + V-ing."],
+["My father _____ (work) in a hospital.","works","Công việc thường xuyên. My father + works."],
+["Listen! The girl _____ (sing).","is singing","Listen! diễn tả hành động đang xảy ra: is + V-ing."],
+["We _____ (have) breakfast at 6:30 every day.","have","Every day diễn tả thói quen. Với We, dùng have."],
+["The cat _____ (sleep) under the table now.","is sleeping","Now diễn tả hành động đang xảy ra: is + V-ing."],
+["Nam _____ (brush) his teeth every morning.","brushes","Every morning diễn tả thói quen. Brush thêm -es với Nam."],
+["Look! The boys _____ (swim) in the pool.","are swimming","Look! diễn tả hành động đang xảy ra. The boys dùng are + V-ing."],
+["My sister _____ (read) books every night.","reads","Every night diễn tả thói quen. My sister + reads."],
+["I _____ (write) a letter at the moment.","am writing","At the moment diễn tả hành động đang xảy ra: am + V-ing."],
+["He usually _____ (play) chess after school.","plays","Usually diễn tả thói quen. He + plays."],
+["The teacher _____ (teach) English now.","is teaching","Now diễn tả hành động đang xảy ra: is + V-ing."],
+["They _____ (go) to bed at 9 p.m. every day.","go","Every day diễn tả thói quen. Với They, dùng go."]
+];
+let o1=[],i1=0,s1=0,l1=false,o2=[],i2=0,s2=0,l2=false;
+function sh(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function switchPart(n){part1.classList.toggle("hidden",n!==1);part2.classList.toggle("hidden",n!==2);tab1.classList.toggle("active",n===1);tab2.classList.toggle("active",n===2)}
+function fb(id,msg,kind,why=""){let e=document.getElementById(id);e.className="feedback show "+kind;e.innerHTML=msg+(why?`<small>Giải thích: ${why}</small>`:"")}
+function render1(){l1=false;let q=A[o1[i1]];p1count.textContent=`Question ${i1+1} / 15`;p1score.textContent=`Score: ${s1} / 15`;p1bar.style.width=(i1/15*100)+"%";p1q.textContent=q[0];p1fb.className="feedback";p1next.disabled=true;p1next.textContent=i1===14?"See score":"Next";p1choices.innerHTML="";q[1].forEach((v,j)=>{let b=document.createElement("button");b.className="choice";b.innerHTML=`<span class="letter">${j?"B":"A"}</span>${v}`;b.onclick=()=>answer1(j,b);p1choices.appendChild(b)});p1result.classList.add("hidden");p1choices.classList.remove("hidden");p1q.classList.remove("hidden")}
+function answer1(n,btn){if(l1)return;l1=true;let q=A[o1[i1]];[...p1choices.children].forEach(x=>x.disabled=true);if(n===q[2]){s1++;btn.classList.add("correct");fb("p1fb","Correct! Well done.","good")}else{btn.classList.add("wrong");p1choices.children[q[2]].classList.add("correct");fb("p1fb",`Incorrect. Correct answer: ${q[1][q[2]]}.`,"bad",q[3])}p1score.textContent=`Score: ${s1} / 15`;p1next.disabled=false}
+function next1(){if(!l1)return;if(i1<14){i1++;render1()}else{p1choices.classList.add("hidden");p1q.classList.add("hidden");p1fb.classList.remove("show");p1next.classList.add("hidden");p1result.classList.remove("hidden");p1result.innerHTML=`<h2>Exercise 1 complete!</h2><p>Your score</p><div class="score">${s1} / 15</div><button class="primary" onclick="restart1()">Try again</button>`;p1bar.style.width="100%"}}
+function restart1(){p1next.classList.remove("hidden");o1=sh(A.map((_,i)=>i));i1=0;s1=0;render1()}
+function render2(){l2=false;let q=B[o2[i2]];p2count.textContent=`Question ${i2+1} / 15`;p2score.textContent=`Score: ${s2} / 15`;p2bar.style.width=(i2/15*100)+"%";p2q.textContent=q[0];p2input.value="";p2input.disabled=false;p2check.disabled=false;p2skip.disabled=false;p2fb.className="feedback";p2next.classList.add("hidden");p2result.classList.add("hidden");p2form.classList.remove("hidden");p2q.classList.remove("hidden")}
+p2form.addEventListener("submit",e=>{e.preventDefault();if(l2)return;let v=p2input.value.trim();if(v)answer2(v);else p2input.focus()});
+function lock2(){p2input.disabled=true;p2check.disabled=true;p2skip.disabled=true;p2next.classList.remove("hidden");p2next.textContent=i2===14?"See score":"Next"}
+function answer2(v){if(l2)return;l2=true;let q=B[o2[i2]];if(v.toLowerCase()===q[1].toLowerCase()){s2++;fb("p2fb","Correct! Well done.","good")}else fb("p2fb",`Incorrect. Correct answer: ${q[1]}.`,"bad",q[2]);p2score.textContent=`Score: ${s2} / 15`;lock2()}
+function skip2(){if(l2)return;l2=true;let q=B[o2[i2]];fb("p2fb",`Skipped. Correct answer: ${q[1]}.`,"bad",q[2]);lock2()}
+function next2(){if(!l2)return;if(i2<14){i2++;render2()}else{p2form.classList.add("hidden");p2q.classList.add("hidden");p2fb.classList.remove("show");p2next.classList.add("hidden");p2result.classList.remove("hidden");p2result.innerHTML=`<h2>Exercise 2 complete!</h2><p>Your score</p><div class="score">${s2} / 15</div><button class="primary" onclick="restart2()">Try again</button>`;p2bar.style.width="100%"}}
+function restart2(){p2next.classList.add("hidden");o2=sh(B.map((_,i)=>i));i2=0;s2=0;render2()}
+restart1();o2=sh(B.map((_,i)=>i));render2();
+</script></body></html>
